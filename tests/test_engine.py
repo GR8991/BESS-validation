@@ -1,0 +1,147 @@
+"""Regression tests: the tool must reproduce the validation workbook (Chile case).
+
+Expected values were read from the workbook's cached results
+(tests/fixtures/chile_workbook_expected.json).  Tolerance 1e-6.
+Run:  python -m pytest -q
+"""
+import json
+import os
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from core import data as lib  # noqa: E402
+from core import engine, sizing  # noqa: E402
+
+FX = json.load(open(os.path.join(ROOT, 'tests', 'fixtures', 'chile_workbook_expected.json')))
+TOL = 1e-6
+
+
+@pytest.fixture(scope='module')
+def result():
+    inp = lib.defaults()
+    return engine.compute(inp)
+
+
+def close(a, b):
+    return abs(float(a) - float(b)) <= TOL * max(1.0, abs(float(b)))
+
+
+def test_input_derived(result):
+    d = result.d
+    assert close(d['hours'], FX['input']['D13'])
+    assert close(d['c_rate'], FX['input']['D14'])
+    assert close(d['eff_ac_cable'], FX['input']['D23'])
+    assert close(d['eff_gsu'], FX['input']['D26'])
+    assert close(result.res.container_mwh, FX['input']['K8'])
+    assert close(result.res.pcs_mva, FX['input']['K14'])
+
+
+BE_MAP = {'C': 'SoH', 'D': 'E_batt_term_MWh', 'E': 'After_DoD', 'F': 'After_DC_RTE', 'G': 'After_DC_Cable', 'H': 'After_PCS',
+          'I': 'After_TR', 'J': 'After_AC', 'K': 'After_GSU', 'L': 'After_HVLine', 'M': 'AUX_per_cycle_MWh',
+          'N': 'Net_POI_per_cycle', 'O': 'Net_POI_after_safety', 'P': 'BoL_POI_capacity', 'Q': 'EoL_threshold'}
+
+
+def test_birdseye_all_cells(result):
+    for i, row in enumerate(FX['birdseye']):
+        got = result.birdseye.iloc[i]
+        for col, name in BE_MAP.items():
+            assert close(got[name], row[col]), (i, name, got[name], row[col])
+        assert bool(got['Reached_EOL']) == bool(row['R'])
+
+
+def test_birdseye_site_block(result):
+    m = {'M': 'Site_Aux_per_cycle_MWh', 'N': 'Net_POI_per_cycle', 'O': 'Net_POI_after_safety', 'P': 'BoL_POI_capacity', 'Q': 'EoL_threshold'}
+    for i, row in enumerate(FX['site']):
+        got = result.site.iloc[i]
+        for col, name in m.items():
+            assert close(got[name], row[col]), (i, name)
+        assert bool(got['Reached_EOL']) == bool(row['R'])
+
+
+def test_duty_cycle_all_cells(result):
+    m = {'B': 'SoH', 'C': 'Cycles_per_Day', 'D': 'Annual_cycles', 'E': 'E_batt_term_MWh', 'F': 'Annual_throughput_DC',
+         'G': 'After_DC_Cable', 'H': 'After_PCS', 'I': 'After_TR', 'J': 'After_AC', 'K': 'GSU', 'L': 'HV_line',
+         'M': 'Gross_POI_Annual', 'N': 'AUX_Annual', 'O': 'Net_POI_Annual', 'P': 'Net_POI_after_safety',
+         'Q': 'BoL_POI_capacity', 'R': 'EoL_threshold'}
+    assert len(result.duty) == len(FX['duty'])
+    for i, row in enumerate(FX['duty']):
+        got = result.duty.iloc[i]
+        assert got['Year'] == row['A']
+        for col, name in m.items():
+            assert close(got[name], row[col]), (i, name)
+        assert bool(got['Reached_EOL']) == bool(row['S'])
+
+
+def test_rte_all_cells(result):
+    m = {'B': 'SOH', 'D': 'Usable_DC_MWh', 'E': 'PCS_AC_out_MWh', 'F': 'Gross_POI_out_MWh', 'G': 'Gross_RTE_PCS',
+         'H': 'Net_RTE_POI', 'I': 'Aux_reference_MWh', 'N': 'Usable_DC_target_MWh', 'O': 'PCS_AC_input_MWh',
+         'P': 'Gross_POI_in_MWh', 'Q': 'Aux_added_MWh', 'R': 'Total_POI_in_MWh', 'S': 'DC_RTE_input'}
+    for i, row in enumerate(FX['rte']):
+        got = result.rte.iloc[i]
+        assert got['Status'] == row['C'] == 'VALID'
+        for col, name in m.items():
+            assert close(got[name], row[col]), (i, name)
+
+
+def test_summary_all_cells(result):
+    m = {'J': 'Vendor_SOH', 'K': 'With_safety_margin', 'L': 'MWh_exclude_aux', 'M': 'MWh_include_aux', 'N': 'SOH_exclude_aux',
+         'O': 'SOH_include_aux', 'P': 'SOH_with_safety_margin', 'R': 'Site_with_safety_margin', 'S': 'Site_MWh_with_aux',
+         'T': 'Site_SOH_with_safety_margin', 'U': 'Site_SOH_with_aux'}
+    for i, row in enumerate(FX['summary']):
+        got = result.summary.iloc[i]
+        assert got['Year'] == row['I']
+        for col, name in m.items():
+            assert close(got[name], row[col]), (i, name)
+    h = result.header; H = FX['header']
+    pairs = {'F6': 'Power (MW)', 'F7': 'Energy (MWh)', 'F8': 'Energy (MWh) BoL', 'F9': 'C rate', 'F10': 'Cycles',
+             'F11': 'No of Hours', 'F12': 'No of years', 'F14': 'Usable Capacity (MWh)', 'F15': 'Over capacity ratio',
+             'F16': 'Container rating (MWh)', 'F17': 'No of containers', 'F20': 'Total AC Power (MW)'}
+    for k, name in pairs.items():
+        assert close(h[name], H[k]), name
+
+
+def test_dropdowns_match_workbook():
+    assert lib.c_rate_options(0.45) == [0.45]          # Dropdown_Data!A1 for 0.45 cycles/day (rows with data)
+    assert lib.vendor_options(0.45, 0.45) == ['stry']  # Dropdown_Data!B1
+    assert 'Trina_2Pro' in lib.containers()['model'].tolist()
+    assert 'Trina' in lib.pcs()['model'].tolist()
+
+
+def test_overbuild_container_step():
+    inp = lib.defaults()
+    res = engine.resolve(inp)
+    out = sizing.overbuild(inp, res, 20, sizing.STEP_CONTAINER)
+    assert out['ok'] and out['containers'] == 12
+    assert close(out['bol'], 60.18)
+    assert close(out['net_design_year'], FX['birdseye'][20]['O'])
+    assert out['all_years_pass']
+
+
+def test_overbuild_1mwh_and_exact():
+    inp = lib.defaults()
+    res = engine.resolve(inp)
+    one = sizing.overbuild(inp, res, 20, sizing.STEP_1MWH)
+    assert one['ok'] and one['bol'] == 59.0
+    ex = sizing.overbuild(inp, res, 20, sizing.STEP_EXACT)
+    assert ex['ok'] and abs(ex['net_design_year'] - 32.0) < 1e-6
+    assert 58.60 < ex['bol'] < 58.62
+
+
+def test_overbuild_not_met():
+    inp = dict(lib.defaults(), energy_mwh=10_000)
+    res = engine.resolve(inp)
+    out = sizing.overbuild(inp, res, 20, sizing.STEP_CONTAINER, max_bol=100)
+    assert not out['ok']
+
+
+def test_custom_equipment_and_soh():
+    inp = dict(lib.defaults(), container_source='custom', container_custom_name='X', container_custom_mwh=5.015,
+               pcs_source='custom', pcs_custom_mva=4.2, soh_source='custom',
+               soh_custom={str(y): s for y, s in engine.resolve(lib.defaults()).soh.items()})
+    r = engine.compute(inp)
+    assert close(r.net_year(20), FX['birdseye'][20]['O'])
+    assert r.res.pcs_mva == 4.2
