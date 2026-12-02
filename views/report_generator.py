@@ -20,11 +20,16 @@ tools = ra.tools_available()
 c1, c2 = st.columns([1, 1.1], gap='medium')
 with c1.container(border=True):
     st.markdown('**1 · Document & site details** (report input sheet 1_Project)')
-    if 'report_fields' not in st.session_state:
+    sig = (inp['project_name'], inp['power_mw'], inp['energy_mwh'])
+    if 'report_fields' not in st.session_state or st.session_state.get('report_fields_sig') != sig:
+        st.session_state['report_fields_sig'] = sig
+        st.session_state.pop('report_fields_editor', None)
         f = ra.project_fields()
         for x in f:
             if x['key'] == 'report_date':
                 x['value'] = datetime.date.today().strftime('%d %B %Y')
+            if x['key'] == 'project_title_line':
+                x['value'] = f'{inp["project_name"]} BESS Project — {inp["power_mw"]:g} MW / {inp["energy_mwh"]:g} MWh'
             if x['key'] == 'prepared_by':
                 x['value'] = st.session_state['user'].get('name', x['value'])
         st.session_state['report_fields'] = f
@@ -34,6 +39,7 @@ with c1.container(border=True):
                                        'description': st.column_config.Column('Description'),
                                        'value': st.column_config.TextColumn('Value', width='large')})
     st.session_state['report_fields'] = ed.to_dict('records')
+    st.caption('Check the site fields (location, coordinates, client, reference no.) — they start from the template values.')
     st.caption(f'Taken from the tool (not editable here): project name “{inp["project_name"]}”, POI {inp["power_mw"]:g} MW / '
                f'{inp["energy_mwh"]:g} MWh at {inp["poi_kv"]:g} kV, design life {inp["years"]} years.')
 
@@ -45,20 +51,27 @@ with c2.container(border=True):
     a, b = st.columns(2)
     bid = a.selectbox('Battery datasheet', list(bopt), format_func=bopt.get, index=list(bopt).index(des['battery_id']) if des['battery_id'] in bopt else 0)
     pid = b.selectbox('PCS datasheet', list(popt), format_func=popt.get, index=list(popt).index(des['pcs_id']) if des['pcs_id'] in popt else 0)
-    mvo = {'': '— none (PCS is an MV skid) —'} | {p['id']: f'{p["vendor"]} {p["model"]}' for p in pcss if str(p['type']).lower() == 'mv transformer'}
-    mid = st.selectbox('Separate MV transformer', list(mvo), format_func=mvo.get)
+    pcs_sel = next((x for x in pcss if x['id'] == pid), None)
+    bat_sel = next(x for x in bats if x['id'] == bid)
+    needs_tx = (pcs_sel is None and str(bat_sel.get('type')).lower() == 'ac block') or (pcs_sel is not None and str(pcs_sel.get('type')).lower() == 'lv inverter')
+    if needs_tx:
+        mvo = {p['id']: f'{p["vendor"]} {p["model"]}' for p in pcss if str(p['type']).lower() == 'mv transformer'} or {'': 'TBC'}
+        mid = st.selectbox('Separate MV transformer (needed for LV inverter / AC-block battery)', list(mvo), format_func=mvo.get)
+    else:
+        mid = ''
+        st.caption('MV transformer: included in the selected MV-skid PCS — no separate transformer.')
     a, b, c = st.columns(3)
     upb = a.number_input('Battery units per block', 1, 20, int(des.get('units_per_block') or 2))
     ppb = b.number_input('PCS per block', 1, 10, int(des.get('pcs_per_block') or 1))
     bpf = c.number_input('Max blocks per 34.5 kV feeder', 1, 30, int(des.get('blocks_per_feeder') or 6))
-    bat = next(x for x in bats if x['id'] == bid)
-    pcs = next((x for x in pcss if x['id'] == pid), None)
+    bat, pcs = bat_sel, pcs_sel
 
     st.markdown('**3 · Pre-flight checks**')
     items = []
     items.append(('g' if r.meets else 'r', f'Energy at POI ≥ {inp["energy_mwh"]:g} MWh for all {inp["years"]} years' if r.meets else 'Energy requirement NOT met'))
     n = r.d['n_containers']
-    items.append(('g' if n % upb == 0 else 'r', f'{n} containers ÷ {upb} per block = {n / upb:g} blocks'))
+    items.append(('g' if n % upb == 0 else 'r', f'{n} containers ÷ {upb} per block = {n / upb:g} blocks'
+                  + ('' if n % upb == 0 else ' — must be a whole number')))
     try:
         e_unit = float(bat.get('energy_kwh')) / 1000
         same = abs(e_unit - r.res.container_mwh) < 1e-6
@@ -75,6 +88,17 @@ with c2.container(border=True):
             pass
     items.append(('g' if tools['pdf'] else 'y', 'LibreOffice found — PDF + page numbers' if tools['pdf'] else 'LibreOffice not installed — Word report only (see packages.txt)'))
     ui.pills(items)
+    if n and n % upb:
+        n_up = -(-n // upb) * upb
+        divs = [k for k in range(1, 21) if n % k == 0]
+        st.warning(f'{n} containers cannot be split into blocks of {upb}. Either round up to **{n_up} containers** '
+                   f'({n_up // upb} blocks of {upb}), or change “Battery units per block” to one of: {", ".join(map(str, divs))}.')
+        if st.button(f'Round up to {n_up} containers and re-run all tabs'):
+            inp['bol_mwh'] = round(n_up * r.res.container_mwh, 6)
+            st.session_state.pop('w_bol_mwh', None)
+            st.session_state['confirmed_hash'] = state.ihash()
+            state.run()
+            st.rerun()
     blocking = any(s == 'r' for s, _ in items)
     go = st.button('⚙ Generate report & SLD', type='primary', disabled=blocking)
 
