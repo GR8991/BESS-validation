@@ -145,3 +145,48 @@ def test_custom_equipment_and_soh():
     r = engine.compute(inp)
     assert close(r.net_year(20), FX['birdseye'][20]['O'])
     assert r.res.pcs_mva == 4.2
+
+
+TRACE_D = {'B': 'D_Battery_DC_available', 'C': 'D_DC cable_loss', 'D': 'D_PCS_loss', 'E': 'D_MV transformer_loss',
+           'F': 'D_LV cable_loss', 'G': 'D_MV cable_loss', 'H': 'D_MV busbar_loss', 'I': 'D_HV transformer_loss',
+           'J': 'D_HV line_loss', 'K': 'D_POI_export'}
+TRACE_C = {'N': 'C_Battery_DC_stored_target', 'O': 'C_Battery_DC_RTE_loss', 'P': 'C_DC cable_loss', 'Q': 'C_PCS_loss',
+           'R': 'C_MV transformer_loss', 'S': 'C_LV cable_loss', 'T': 'C_MV cable_loss', 'U': 'C_MV busbar_loss',
+           'V': 'C_HV transformer_loss', 'W': 'C_HV line_loss', 'X': 'C_POI_import'}
+
+
+def test_rte_loss_trace_all_cells(result):
+    """RTE!A59:X79 — detailed energy-loss trace, discharge and charge."""
+    assert len(result.rte_trace) == len(FX['rte_trace'])
+    for i, row in enumerate(FX['rte_trace']):
+        got = result.rte_trace.iloc[i]
+        assert got['Year'] == row['A'] == row['M']
+        for col, name in {**TRACE_D, **TRACE_C}.items():
+            assert close(got[name], row[col]), (i, col, name, got[name], row[col])
+
+
+def test_rte_register(result):
+    """RTE!C90:D99 — loss assumption register."""
+    from core import rte_views
+    reg = rte_views.register(result)
+    assert len(reg) == len(FX['rte_register'])
+    for got, row in zip(reg, FX['rte_register']):
+        assert got['stage'] == row['A'] and got['cell'] == row['B']
+        assert close(got['eff'], row['C']) and close(got['loss'], row['D'])
+
+
+def test_rte_rows_follow_project_life():
+    inp = dict(lib.defaults(), years=15)
+    r = engine.compute(inp)
+    assert r.rte['Year'].tolist() == list(range(16)) and len(r.rte_trace) == 16
+    assert (r.rte['Status'] == 'VALID').all()
+
+
+def test_rte_visual_numbers_match_excel(result):
+    """The Visual-insights figures are built from the same engine rows as the Excel view."""
+    from core import rte_views
+    y0 = rte_views.year_data(result, 0)
+    assert close(y0['exp'], FX['rte'][0]['F']) and close(y0['tot'], FX['rte'][0]['R'])
+    assert close(y0['net'], FX['rte'][0]['H']) and close(y0['g_pcs'], FX['rte'][0]['G'])
+    y20 = rte_views.year_data(result, 20)
+    assert close(y20['net'], FX['rte'][20]['H'])
