@@ -130,7 +130,8 @@ await p.goto('file://{os.path.abspath(hp)}');await p.pdf({{path:'{os.path.abspat
     for f in (jp, hp):
         if os.path.exists(f): os.remove(f)
     if not ok:
-        pdf = None
+        D.to_matplotlib(pdf)   # pure-Python fallback: sheet 1 (the SLD) as PDF
+    D.to_matplotlib(os.path.join(outdir, f'_{stem}_sld.png'), dpi=220)
     # schedules workbook
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill, Alignment

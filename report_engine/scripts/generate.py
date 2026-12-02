@@ -69,8 +69,11 @@ def main(inp, outdir, make_pdf=True):
         subprocess.run(['pdftoppm', '-r', '200', '-png', '-f', '1', '-l', '1', '-singlefile', sld_pdf, os.path.join(work, 'sld')], check=True)
     elif shutil.which('rsvg-convert'):
         subprocess.run(['rsvg-convert', '-z', '2.2', '-b', 'white', '-o', sld_png, os.path.join(outdir, f'{stem}_Sheet1.svg')], check=True)
-    else:
-        raise RuntimeError('Neither pdftoppm nor rsvg-convert is installed (see packages.txt)')
+    else:  # pure-Python fallback rendered by sld_package (no system tools needed)
+        shutil.move(os.path.join(outdir, f'_{stem}_sld.png'), sld_png)
+    for f in os.listdir(outdir):
+        if f.startswith('_') and f.endswith('_sld.png'):
+            os.remove(os.path.join(outdir, f))
     D = texts.texts(c)
     name = re.sub(r'[^A-Za-z0-9]+', '_', c.P['project_name']).strip('_')
     docx = os.path.join(outdir, f'SunStripe_{name}_Sizing_Report_Rev{c.P["report_rev"]}.docx')

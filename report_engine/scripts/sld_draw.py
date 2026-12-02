@@ -574,3 +574,46 @@ def to_dxf():
     return '\n'.join(o) + '\n'
 
 
+
+
+# ---------------------------------------------------------------- pure-Python raster/PDF writer (no system tools)
+def to_matplotlib(path, dpi=200):
+    """Render the primitive list with matplotlib (PNG or PDF by extension). Used when
+    Node/Chromium, pdftoppm and rsvg-convert are unavailable (e.g. Streamlit Cloud)."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Circle, Polygon, Rectangle
+    MM = 72 / 25.4  # points per mm
+    fig = plt.figure(figsize=(420 / 25.4, 297 / 25.4))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 420); ax.set_ylim(297, 0); ax.axis('off')
+    fig.patch.set_facecolor('white')
+
+    def dashes(p, lw):
+        if not p.get('dash'):
+            return None
+        seq = [float(v) * MM / max(lw, 0.05) for v in DASH[p['dash']].split()]
+        return (0, seq)
+    for p in PR:
+        t = p['t']
+        if t == 'line':
+            lw = p['w'] * MM; xs, ys = zip(*p['pts'])
+            ls = dashes(p, lw) or '-'
+            ax.plot(xs, ys, color=p['c'], linewidth=lw, linestyle=ls, solid_joinstyle='round', solid_capstyle='butt')
+        elif t == 'rect':
+            lw = p['sw'] * MM
+            ax.add_patch(Rectangle((p['x'], p['y']), p['w'], p['h'], fill=bool(p['fill']), facecolor=p['fill'] or 'none',
+                                   edgecolor=p['c'], linewidth=lw, linestyle=dashes(p, lw) or '-'))
+        elif t == 'circ':
+            ax.add_patch(Circle((p['x'], p['y']), p['r'], fill=bool(p['fill']), facecolor=p['fill'] or 'none',
+                                edgecolor=p['c'], linewidth=p['sw'] * MM))
+        elif t == 'poly':
+            ax.add_patch(Polygon(p['pts'], closed=True, fill=bool(p['fill']), facecolor=p['fill'] or 'none',
+                                 edgecolor=p['c'], linewidth=p['sw'] * MM))
+        elif t == 'text':
+            ax.text(p['x'], p['y'], p['s'], fontsize=p['size'] * MM, color=p['c'], fontweight='bold' if p['bold'] else 'normal',
+                    ha={'start': 'left', 'middle': 'center', 'end': 'right'}[p['anchor']], va='baseline',
+                    rotation=-p['rot'] if p['rot'] else 0, rotation_mode='anchor', family=['Liberation Sans', 'Arial', 'DejaVu Sans'])
+    fig.savefig(path, dpi=dpi, facecolor='white')
+    plt.close(fig)
+    return path
