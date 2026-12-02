@@ -1,0 +1,321 @@
+curve_id,cycles_per_day,c_rate,vendor,note,year,soh
+C11,1.0,0.5,Catl,,0,1.0
+C11,1.0,0.5,Catl,,1,0.9500000000000001
+C11,1.0,0.5,Catl,,2,0.922
+C11,1.0,0.5,Catl,,3,0.899
+C11,1.0,0.5,Catl,,4,0.878
+C11,1.0,0.5,Catl,,5,0.859
+C11,1.0,0.5,Catl,,6,0.841
+C11,1.0,0.5,Catl,,7,0.8240000000000001
+C11,1.0,0.5,Catl,,8,0.807
+C11,1.0,0.5,Catl,,9,0.792
+C11,1.0,0.5,Catl,,10,0.776
+C11,1.0,0.5,Catl,,11,0.761
+C11,1.0,0.5,Catl,,12,0.746
+C11,1.0,0.5,Catl,,13,0.732
+C11,1.0,0.5,Catl,,14,0.717
+C11,1.0,0.5,Catl,,15,0.704
+C11,1.0,0.5,Catl,,16,0.6900000000000001
+C11,1.0,0.5,Catl,,17,0.676
+C11,1.0,0.5,Catl,,18,0.663
+C11,1.0,0.5,Catl,,19,0.65
+C11,1.0,0.5,Catl,,20,0.637
+C11,1.0,0.5,Catl,,21,0.618485714285714
+C11,1.0,0.5,Catl,,22,0.603996428571429
+C11,1.0,0.5,Catl,,23,0.589507142857143
+C11,1.0,0.5,Catl,,24,0.575017857142857
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",0,1.0
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",1,0.9495830613553968
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",2,0.9234760051880674
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",3,0.9023224796475731
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",4,0.8838505859181834
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",5,0.8671532599204834
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",6,0.8517416478048202
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",7,0.8373246978572377
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",8,0.823707433686834
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",9,0.8107542195434161
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",10,0.7983633286143395
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",11,0.7864556400453249
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",12,0.7749718131956631
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",13,0.7638609846590315
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",14,0.753089245497882
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",15,0.7426170352850752
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",16,0.7324217480622456
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",17,0.722475126381436
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",18,0.7127602157738726
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",19,0.7032572360259856
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",20,0.6939492326690007
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",21,0.6848277284685311
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",22,0.6758757689558025
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",23,0.667084876896428
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",24,0.6584465750560203
+C12,1.0,0.5,Hithium,"Power Titan 3.0,from Sungrow",25,0.649949560455397
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),0,0.99
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),1,0.955
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),2,0.9447
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),3,0.9344
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),4,0.9241
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),5,0.9138
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),6,0.9035
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),7,0.8932
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),8,0.883
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),9,0.8727
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),10,0.8624
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),11,0.8521
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),12,0.8418
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),13,0.8315
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),14,0.8212
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),15,0.8109
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),16,0.8006
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),17,0.7903
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),18,0.78
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),19,0.7697
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),20,0.7595
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),21,0.7492
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),22,0.7389
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),23,0.7286
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),24,0.7183
+C13,1.0,0.5,Tesla,currently using (By Sunstripe BESS),25,0.708
+C14,1.0,0.5,Sungrow,,0,0.997
+C14,1.0,0.5,Sungrow,,1,0.98
+C14,1.0,0.5,Sungrow,,2,0.96
+C14,1.0,0.5,Sungrow,,3,0.94
+C14,1.0,0.5,Sungrow,,4,0.92
+C14,1.0,0.5,Sungrow,,5,0.9
+C14,1.0,0.5,Sungrow,,6,0.88
+C14,1.0,0.5,Sungrow,,7,0.86
+C14,1.0,0.5,Sungrow,,8,0.84
+C14,1.0,0.5,Sungrow,,9,0.8
+C14,1.0,0.5,Sungrow,,10,0.78
+C14,1.0,0.5,Sungrow,,11,0.77
+C14,1.0,0.5,Sungrow,,12,0.76
+C14,1.0,0.5,Sungrow,,13,0.748
+C14,1.0,0.5,Sungrow,,14,0.744
+C15,1.0,0.5,Storlytics,Storlytics,0,0.99
+C15,1.0,0.5,Storlytics,Storlytics,1,0.944
+C15,1.0,0.5,Storlytics,Storlytics,2,0.928
+C15,1.0,0.5,Storlytics,Storlytics,3,0.919
+C15,1.0,0.5,Storlytics,Storlytics,4,0.91
+C15,1.0,0.5,Storlytics,Storlytics,5,0.9002
+C15,1.0,0.5,Storlytics,Storlytics,6,0.893
+C15,1.0,0.5,Storlytics,Storlytics,7,0.884
+C15,1.0,0.5,Storlytics,Storlytics,8,0.876
+C15,1.0,0.5,Storlytics,Storlytics,9,0.868
+C15,1.0,0.5,Storlytics,Storlytics,10,0.859
+C15,1.0,0.5,Storlytics,Storlytics,11,0.851
+C15,1.0,0.5,Storlytics,Storlytics,12,0.843
+C15,1.0,0.5,Storlytics,Storlytics,13,0.835
+C15,1.0,0.5,Storlytics,Storlytics,14,0.827
+C15,1.0,0.5,Storlytics,Storlytics,15,0.819
+C15,1.0,0.5,Storlytics,Storlytics,16,0.812
+C15,1.0,0.5,Storlytics,Storlytics,17,0.804
+C15,1.0,0.5,Storlytics,Storlytics,18,0.796
+C15,1.0,0.5,Storlytics,Storlytics,19,0.789
+C15,1.0,0.5,Storlytics,Storlytics,20,0.781
+C15,1.0,0.5,Storlytics,Storlytics,21,0.774
+C15,1.0,0.5,Storlytics,Storlytics,22,0.766
+C15,1.0,0.5,Storlytics,Storlytics,23,0.759
+C15,1.0,0.5,Storlytics,Storlytics,24,0.752
+C15,1.0,0.5,Storlytics,Storlytics,25,0.745
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,0,1.0
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,1,0.978
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,2,0.949
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,3,0.923
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,4,0.9
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,5,0.879
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,6,0.859
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,7,0.841
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,8,0.822
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,9,0.805
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,10,0.787
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,11,0.771
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,12,0.755
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,13,0.74
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,14,0.724
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,15,0.709
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,16,0.695
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,17,0.68
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,18,0.666
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,19,0.651
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,20,0.638
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,21,0.612450980392157
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,22,0.595954592363261
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,23,0.579458204334366
+C16,1.0,0.25,Catl,MP3 2 hrs from Tesla extrapolated from 22 year,24,0.56296181630547
+C17,1.0,0.25,Hithium,from hithium,0,0.9824
+C17,1.0,0.25,Hithium,from hithium,1,0.9392
+C17,1.0,0.25,Hithium,from hithium,2,0.9126
+C17,1.0,0.25,Hithium,from hithium,3,0.892
+C17,1.0,0.25,Hithium,from hithium,4,0.8734
+C17,1.0,0.25,Hithium,from hithium,5,0.8576
+C17,1.0,0.25,Hithium,from hithium,6,0.8429
+C17,1.0,0.25,Hithium,from hithium,7,0.8291
+C17,1.0,0.25,Hithium,from hithium,8,0.8164
+C17,1.0,0.25,Hithium,from hithium,9,0.8036
+C17,1.0,0.25,Hithium,from hithium,10,0.7918
+C17,1.0,0.25,Hithium,from hithium,11,0.78
+C17,1.0,0.25,Hithium,from hithium,12,0.7692
+C17,1.0,0.25,Hithium,from hithium,13,0.7584
+C17,1.0,0.25,Hithium,from hithium,14,0.7486
+C17,1.0,0.25,Hithium,from hithium,15,0.7388
+C17,1.0,0.25,Hithium,from hithium,16,0.7289
+C17,1.0,0.25,Hithium,from hithium,17,0.7191
+C17,1.0,0.25,Hithium,from hithium,18,0.7103
+C17,1.0,0.25,Hithium,from hithium,19,0.7005
+C17,1.0,0.25,Hithium,from hithium,20,0.6926
+C17,1.0,0.25,Hithium,from hithium,21,0.6838
+C17,1.0,0.25,Hithium,from hithium,22,0.6749
+C17,1.0,0.25,Hithium,from hithium,23,0.667
+C17,1.0,0.25,Hithium,from hithium,24,0.6592
+C17,1.0,0.25,Hithium,from hithium,25,0.6513
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,0,1.0
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,1,0.973
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,2,0.9490000000000001
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,3,0.927
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,4,0.909
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,5,0.89
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,6,0.872
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,7,0.855
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,8,0.839
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,9,0.8230000000000001
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,10,0.807
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,11,0.793
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,12,0.778
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,13,0.764
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,14,0.749
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,15,0.734
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,16,0.719
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,17,0.704
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,18,0.689
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,19,0.674
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,20,0.659
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,21,0.644
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,22,0.629
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,23,0.614
+C18,1.0,0.25,Tesla,MP3 4Hrs. Extrapolated from 16 th year,24,0.599
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",0,0.99
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",1,0.964
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",2,0.944
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",3,0.929
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",4,0.921
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",5,0.913
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",6,0.906
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",7,0.898
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",8,0.89
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",9,0.883
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",10,0.875
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",11,0.868
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",12,0.86
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",13,0.853
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",14,0.846
+C19,1.0,0.25,Sungrow,"Power Titan 2.0,SOH generated by using Storlytics,report_84",15,0.839
+C20,1.0,0.25,Storlytics,,0,0.98
+C21,1.0,1.0,Catl,,0,0.985
+C21,1.0,1.0,Catl,,1,0.96
+C21,1.0,1.0,Catl,,2,0.94
+C21,1.0,1.0,Catl,,3,0.92
+C21,1.0,1.0,Catl,,4,0.9
+C21,1.0,1.0,Catl,,5,0.88
+C21,1.0,1.0,Catl,,6,0.86
+C21,1.0,1.0,Catl,,7,0.84
+C21,1.0,1.0,Catl,,8,0.8200000000000001
+C21,1.0,1.0,Catl,,9,0.8
+C21,1.0,1.0,Catl,,10,0.78
+C21,1.0,1.0,Catl,,11,0.76
+C21,1.0,1.0,Catl,,12,0.74
+C21,1.0,1.0,Catl,,13,0.72
+C21,1.0,1.0,Catl,,14,0.7
+C21,1.0,1.0,Catl,,15,0.7
+C21,1.0,1.0,Catl,,16,0.7
+C21,1.0,1.0,Catl,,17,0.7
+C21,1.0,1.0,Catl,,18,0.7
+C21,1.0,1.0,Catl,,19,0.7
+C22,1.0,1.0,Hithium,,0,0.992
+C22,1.0,1.0,Hithium,,1,0.96
+C22,1.0,1.0,Hithium,,2,0.94
+C22,1.0,1.0,Hithium,,3,0.92
+C22,1.0,1.0,Hithium,,4,0.9
+C22,1.0,1.0,Hithium,,5,0.88
+C22,1.0,1.0,Hithium,,6,0.86
+C22,1.0,1.0,Hithium,,7,0.84
+C22,1.0,1.0,Hithium,,8,0.8200000000000001
+C22,1.0,1.0,Hithium,,9,0.8
+C22,1.0,1.0,Hithium,,10,0.78
+C22,1.0,1.0,Hithium,,11,0.76
+C22,1.0,1.0,Hithium,,12,0.74
+C22,1.0,1.0,Hithium,,13,0.72
+C22,1.0,1.0,Hithium,,14,0.7
+C22,1.0,1.0,Hithium,,15,0.7
+C22,1.0,1.0,Hithium,,16,0.7
+C22,1.0,1.0,Hithium,,17,0.7
+C22,1.0,1.0,Hithium,,18,0.7
+C22,1.0,1.0,Hithium,,19,0.7
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,0,1.0
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,1,0.979
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,2,0.954
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,3,0.933
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,4,0.914
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,5,0.895
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,6,0.877
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,7,0.864
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,8,0.844
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,9,0.828
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,10,0.812
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,11,0.798
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,12,0.783
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,13,0.769
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,14,0.754
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,15,0.73043956043956
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,16,0.713507692307692
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,17,0.696575824175824
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,18,0.679643956043956
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,19,0.662712087912088
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,20,0.645780219780219
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,21,0.628848351648351
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,22,0.611916483516483
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,23,0.594984615384615
+C23,1.0,1.0,Tesla,tesla megapack 3_4HRSOH CURVE @35C from Tesla Sizing sheet_extrapolated fro 16 th year,24,0.578052747252747
+C24,1.0,1.0,Sungrow,,0,1.0
+C24,1.0,1.0,Sungrow,,1,0.97153
+C24,1.0,1.0,Sungrow,,2,0.9419299999999999
+C24,1.0,1.0,Sungrow,,3,0.91642
+C24,1.0,1.0,Sungrow,,4,0.8939699999999999
+C24,1.0,1.0,Sungrow,,5,0.87254
+C24,1.0,1.0,Sungrow,,6,0.85315
+C24,1.0,1.0,Sungrow,,7,0.83478
+C24,1.0,1.0,Sungrow,,8,0.81641
+C24,1.0,1.0,Sungrow,,9,0.7990599999999999
+C24,1.0,1.0,Sungrow,,10,0.78171
+C24,1.0,1.0,Sungrow,,11,0.7653899999999999
+C24,1.0,1.0,Sungrow,,12,0.75008
+C24,1.0,1.0,Sungrow,,13,0.73477
+C24,1.0,1.0,Sungrow,,14,0.71946
+C24,1.0,1.0,Sungrow,,15,0.7041600000000001
+C24,1.0,1.0,Sungrow,,16,0.68987
+C24,1.0,1.0,Sungrow,,17,0.67558
+C24,1.0,1.0,Sungrow,,18,0.66129
+C24,1.0,1.0,Sungrow,,19,0.64701
+C24,1.0,1.0,Sungrow,,20,0.63374
+C30,1.5,0.5,Storlytics,,0,0.98
+C43,2.0,0.5,Tesla,,0,0.99
+C56,0.45,0.45,stry,,0,1.0
+C56,0.45,0.45,stry,,1,0.968274035839963
+C56,0.45,0.45,stry,,2,0.955571638576738
+C56,0.45,0.45,stry,,3,0.947284659560967
+C56,0.45,0.45,stry,,4,0.940052604566934
+C56,0.45,0.45,stry,,5,0.933102196372759
+C56,0.45,0.45,stry,,6,0.926260978179743
+C56,0.45,0.45,stry,,7,0.919479859986791
+C56,0.45,0.45,stry,,8,0.912748386078798
+C56,0.45,0.45,stry,,9,0.906066193012013
+C56,0.45,0.45,stry,,10,0.899432920003442
+C56,0.45,0.45,stry,,11,0.892848208911368
+C56,0.45,0.45,stry,,12,0.886311704216016
+C56,0.45,0.45,stry,,13,0.879823053000355
+C56,0.45,0.45,stry,,14,0.873381904931046
+C56,0.45,0.45,stry,,15,0.866987912239525
+C56,0.45,0.45,stry,,16,0.860640729703227
+C56,0.45,0.45,stry,,17,0.854340014626949
+C56,0.45,0.45,stry,,18,0.848085426824342
+C56,0.45,0.45,stry,,19,0.841876628599551
+C56,0.45,0.45,stry,,20,0.835713284728976
