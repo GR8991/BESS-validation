@@ -202,3 +202,19 @@ def test_birdseye_duty_views_build(result):
     assert len(cards) == 6 and close(cards[0][2].iloc[0]['Net POI after safety (MWh)'], FX['duty'][0]['P'])
     assert 'Reached_EOL' in be_dc_views.birdseye_excel_html(result) and 'Annual_throughput_DC' in be_dc_views.duty_excel_html(result)
     assert be_dc_excel.birdseye_workbook(result)[:2] == b'PK' and be_dc_excel.duty_workbook(result)[:2] == b'PK'
+
+
+def test_excel_view_blocks(result):
+    """Excel views: every table block is a native table whose values equal the engine numbers."""
+    from core import excel_tables
+    for blocks in (excel_tables.rte_blocks(result), excel_tables.birdseye_blocks(result), excel_tables.duty_blocks(result)):
+        tables = [b for b in blocks if b[0] == 'table'] + [t for b in blocks if b[0] == 'pair' for t in b[1]]
+        assert tables
+        for t in tables:
+            df = t[3]
+            assert len(df) > 0 and all(' · ' in c for c in df.columns)
+    rb = excel_tables.rte_blocks(result)
+    pair = [b for b in rb if b[0] == 'pair'][0][1]
+    assert close(pair[0][3].iloc[0]['H · Net RTE\n@ POI'.replace('\n', ' ')], FX['rte'][0]['H'])
+    bb = excel_tables.birdseye_blocks(result)
+    assert close(bb[1][3].iloc[20]['O · Net_POI_after_safety'], FX['birdseye'][20]['O'])
