@@ -7,7 +7,36 @@ from core import engine, sizing, state, ui
 from core.frames import downloads, show
 from core.rte_views import card, kpis, legend
 
+
+# ---- self-contained fallbacks: work even if core/sizing.py in the repo is an older version
+def _life_profile(inp, res, bol):
+    req = float(inp['energy_mwh'])
+    rows = []
+    for y in range(0, int(inp['years']) + 1):
+        v, _ = engine.net_poi_year(inp, res, bol, y)
+        rows.append({'Year': y, 'Net_POI_after_safety': v, 'Vs_requirement': None if v is None else v - req,
+                     'Pass': v is not None and v >= req - 1e-9})
+    first = next((x['Year'] for x in rows if not x['Pass']), None)
+    return {'life': rows, 'first_below': first, 'years_meeting': sum(x['Pass'] for x in rows),
+            'net_last_year': rows[-1]['Net_POI_after_safety'], 'shortfall_last_year': rows[-1]['Vs_requirement']}
+
+
+def _bol_design(inp, res, step, start, stop):
+    out = sizing.overbuild(inp, res, 0, step, start, stop)
+    if out.get('ok'):
+        out.update(_life_profile(inp, res, out['bol']), basis='bol')
+    return out
+
+
+life_profile = getattr(sizing, 'life_profile', _life_profile)
+bol_design = getattr(sizing, 'bol_design', _bol_design)
+_old = [f for f, ok in (('core/sizing.py', hasattr(sizing, 'life_profile')),
+                        ('core/engine.py', hasattr(engine.Result, 'design_check'))) if not ok]
+
 ui.header('Design Sizing', 'Find the BOL energy for the chosen design approach — replaces the manual BOL step-up loop.')
+if _old:
+    st.warning('Out-of-date file(s) in the GitHub repo: **' + ', '.join(_old) + '** — upload the new version into that folder, '
+               'then Reboot the app. This page still works; Summary/BirdsEye need the new core/engine.py.')
 inp = state.inputs()
 res = engine.resolve(inp)
 life = int(inp['years'])
@@ -47,15 +76,15 @@ with c1.container(border=True):
         st.error(x)
     if st.button(f'⟳ Run {mode} sizing', type='primary', disabled=bool(blockers)):
         if mode == 'BOL design':
-            S = sizing.bol_design(inp, res, step, start, stop)
+            S = bol_design(inp, res, step, start, stop)
         else:
             S = sizing.overbuild(inp, res, N, step, start, stop)
             if S.get('ok'):
-                S.update(sizing.life_profile(inp, res, S['bol']), basis='overbuild')
+                S.update(life_profile(inp, res, S["bol"]), basis="overbuild")
         if S.get('ok'):  # reference: the other approach for the same project
-            ref = sizing.overbuild(inp, res, life, step, start, stop) if mode == 'BOL design' else sizing.bol_design(inp, res, step, start, stop)
+            ref = sizing.overbuild(inp, res, life, step, start, stop) if mode == 'BOL design' else bol_design(inp, res, step, start, stop)
             if ref.get('ok') and 'life' not in ref:
-                ref.update(sizing.life_profile(inp, res, ref['bol']))
+                ref.update(life_profile(inp, res, ref["bol"]))
             S['ref'] = ref if ref.get('ok') else None
         S['mode'] = mode
         st.session_state['sizing'] = S
