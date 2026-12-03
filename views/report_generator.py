@@ -68,7 +68,10 @@ with c2.container(border=True):
 
     st.markdown('**3 · Pre-flight checks**')
     items = []
-    items.append(('g' if r.meets else 'r', f'Energy at POI ≥ {inp["energy_mwh"]:g} MWh for all {inp["years"]} years' if r.meets else 'Energy requirement NOT met'))
+    dc = r.design_check()
+    items.append(('g' if dc['ok'] else 'r', f'Energy at POI ≥ {inp["energy_mwh"]:g} MWh · {dc["label"]}' if dc['ok'] else f'Energy requirement NOT met ({dc["label"]})'))
+    if dc['basis'] == 'bol' and dc['first_below'] is not None:
+        items.append(('y', f'BOL design: below {inp["energy_mwh"]:g} MWh from Year {dc["first_below"]} — the report text treats the life profile as not meeting the requirement'))
     n = r.d['n_containers']
     items.append(('g' if n % upb == 0 else 'r', f'{n} containers ÷ {upb} per block = {n / upb:g} blocks'
                   + ('' if n % upb == 0 else ' — must be a whole number')))

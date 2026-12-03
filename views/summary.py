@@ -17,8 +17,10 @@ ui.kpi(k[1], 'Installed (BoL)', f'{inp["bol_mwh"]:,.2f} MWh', f'{r.d["n_containe
 ui.kpi(k[2], 'Over-capacity ratio', f'{r.d["oversize_ratio"]:.4f}', 'BoL ÷ POI energy')
 ui.kpi(k[3], f'Usable at POI · Yr 0 / Yr {int(last["Year"]) if last is not None else "—"}',
        f'{ui.f2(h["Usable Capacity (MWh)"], 1)} / {ui.f2(last["With_safety_margin"] if last is not None else None, 1)}', 'MWh after aux & safety')
-ui.kpi(k[4], 'Design check', 'PASS' if r.meets else 'FAIL', f'≥ {req:g} MWh for all {inp["years"]} years' if r.meets else 'below requirement in at least one year',
-       'ok' if r.meets else 'bad')
+dc = r.design_check()
+ui.kpi(k[4], 'Design check', 'PASS' if dc['ok'] else 'FAIL',
+       f"{dc['label']}" + (f" · below {req:g} MWh from Year {dc['first_below']}" if dc['first_below'] is not None else f' · ≥ {req:g} MWh every year'),
+       'ok' if dc['ok'] else 'bad')
 st.write('')
 c1, c2 = st.columns([1.1, 1], gap='medium')
 with c1.container(border=True):
