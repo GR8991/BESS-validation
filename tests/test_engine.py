@@ -190,3 +190,15 @@ def test_rte_visual_numbers_match_excel(result):
     assert close(y0['net'], FX['rte'][0]['H']) and close(y0['g_pcs'], FX['rte'][0]['G'])
     y20 = rte_views.year_data(result, 20)
     assert close(y20['net'], FX['rte'][20]['H'])
+
+
+def test_birdseye_duty_views_build(result):
+    """Visual insights + Excel views build and use the engine numbers."""
+    from core import be_dc_excel, be_dc_views
+    k, cards, cmp_df = be_dc_views.birdseye_visual(result, 0, 20)
+    assert len(cards) == 6 and '<svg' in cards[0][1]
+    assert close(cmp_df.iloc[5]['Year 20'], FX['birdseye'][20]['O'])
+    k, cards = be_dc_views.duty_visual(result, 1)
+    assert len(cards) == 6 and close(cards[0][2].iloc[0]['Net POI after safety (MWh)'], FX['duty'][0]['P'])
+    assert 'Reached_EOL' in be_dc_views.birdseye_excel_html(result) and 'Annual_throughput_DC' in be_dc_views.duty_excel_html(result)
+    assert be_dc_excel.birdseye_workbook(result)[:2] == b'PK' and be_dc_excel.duty_workbook(result)[:2] == b'PK'
