@@ -1,0 +1,4 @@
+librsvg2-bin
+poppler-utils
+libreoffice-writer
+fonts-dejavu-core
