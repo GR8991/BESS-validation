@@ -4,6 +4,7 @@
 """
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 from core import rte_excel, state, ui
 from core import rte_views as V
@@ -20,8 +21,13 @@ if not valid_years:
     st.stop()
 
 
-def show(html_str):
-    st.html(html_str)
+def show(html_str, height=525, scrolling=False):
+    """Render HTML/SVG in its own frame (st.html sanitises SVG, so charts would not appear)."""
+    doc = ("<!DOCTYPE html><html><head><meta charset='utf-8'>"
+           "<link href='https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap' rel='stylesheet'>"
+           "<style>html,body{margin:0;padding:0;background:#fff;font-family:'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif}</style>"
+           f"</head><body>{html_str}</body></html>")
+    components.html(doc, height=height, scrolling=scrolling)
 
 
 def downloads(key, df, svg=None):
@@ -57,7 +63,7 @@ with tab_vi:
                      ('Gross RTE @ POI', f"{A['g_poi'] * 100:.2f}%", 'all electrical stages, no aux'),
                      ('Net RTE @ POI', f"{YS[0]['net'] * 100:.2f}% → {YS[-1]['net'] * 100:.2f}%",
                       f"Year {YS[0]['year']} → Year {YS[-1]['year']} · {(YS[-1]['net'] - YS[0]['net']) * 100:+.2f} pts"),
-                     (f'Round-trip loss · Year {y0}', f'{loss:.2f} MWh', f'aux {aux:.2f} MWh = {aux / loss * 100:.0f}% of the loss')]))
+                     (f'Round-trip loss · Year {y0}', f'{loss:.2f} MWh', f'aux {aux:.2f} MWh = {aux / loss * 100:.0f}% of the loss')]), height=110)
     else:
         def tile(lbl, a, b, unit, pct=False):
             d = b - a
@@ -66,7 +72,7 @@ with tab_vi:
         show(V.kpis([tile('Gross RTE @ PCS', A['g_pcs'] * 100, B['g_pcs'] * 100, '', True),
                      tile('Gross RTE @ POI', A['g_poi'] * 100, B['g_poi'] * 100, '', True),
                      tile('Net RTE @ POI', A['net'] * 100, B['net'] * 100, '', True),
-                     tile('Round-trip loss', A['tot'] - A['exp'], B['tot'] - B['exp'], ' MWh')]))
+                     tile('Round-trip loss', A['tot'] - A['exp'], B['tot'] - B['exp'], ' MWh')]), height=110)
     st.write('')
 
     # ---------------------------------------------------------------- 1 Sankey
@@ -155,7 +161,7 @@ with tab_vi:
     ]
     if B is not None:  # chart 1 full width
         key, t, s_, body, lg, tk, df, svg = cards[0]
-        show(V.card(t, s_, body, lg, tk)); downloads(key, df, svg)
+        show(V.card(t, s_, body, lg, tk), height=560); downloads(key, df, svg)
         rest = cards[1:]
     else:
         rest = cards
@@ -188,4 +194,4 @@ with tab_x:
     d.download_button('⤓ RTE as Excel (live formulas)', rte_excel.build(r), file_name=f'{r.inp["project_name"]}_RTE.xlsx', type='primary',
                       use_container_width=True, help='Same layout and formulas as the validation workbook RTE sheet; edit the yellow cells on the Input sheet and Excel recalculates.')
     st.caption(f'Rows follow the project life: {life} years → Years 0–{life}. Column letters and Excel row ranges are shown for traceability.')
-    show(V.excel_html(r, ey, pw))
+    show(V.excel_html(r, ey, pw), height=1900 + 48 * (life + 1), scrolling=True)
