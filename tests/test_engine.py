@@ -218,3 +218,38 @@ def test_excel_view_blocks(result):
     assert close(pair[0][3].iloc[0]['H · Net RTE\n@ POI'.replace('\n', ' ')], FX['rte'][0]['H'])
     bb = excel_tables.birdseye_blocks(result)
     assert close(bb[1][3].iloc[20]['O · Net_POI_after_safety'], FX['birdseye'][20]['O'])
+
+
+def test_bol_design_chile():
+    inp = lib.defaults()
+    res = engine.resolve(inp)
+    out = sizing.bol_design(inp, res, sizing.STEP_CONTAINER)
+    assert out['ok'] and out['basis'] == 'bol' and out['design_year'] == 0
+    assert out['net_design_year'] >= inp['energy_mwh']
+    assert out['containers'] <= 12            # never larger than the Year-20 overbuild
+    assert len(out['life']) == int(inp['years']) + 1
+    assert out['life'][0]['Pass']
+
+
+def test_bol_design_100mw_200mwh():
+    inp = dict(lib.defaults(), power_mw=100.0, energy_mwh=200.0)
+    res = engine.resolve(inp)
+    b = sizing.bol_design(inp, res, sizing.STEP_CONTAINER)
+    o = sizing.overbuild(inp, res, 20, sizing.STEP_CONTAINER)
+    assert b['ok'] and o['ok'] and b['containers'] < o['containers']
+    assert b['life'][0]['Net_POI_after_safety'] >= 200
+    assert b['first_below'] is not None and b['first_below'] >= 1
+    assert o['all_years_pass']
+
+
+def test_design_check_bases():
+    inp = dict(lib.defaults(), power_mw=100.0, energy_mwh=200.0)
+    res = engine.resolve(inp)
+    b = sizing.bol_design(inp, res, sizing.STEP_CONTAINER)
+    r = engine.compute(dict(inp, bol_mwh=b['bol'], design_basis='bol', design_year=0))
+    dc = r.design_check()
+    assert dc['ok'] and dc['basis'] == 'bol' and dc['first_below'] == b['first_below']
+    r2 = engine.compute(dict(inp, bol_mwh=b['bol'], design_basis='overbuild', design_year=20))
+    assert not r2.design_check()['ok']
+    r3 = engine.compute(dict(inp, bol_mwh=b['bol']))   # no basis saved → all years
+    assert not r3.design_check()['ok'] and not r3.meets
