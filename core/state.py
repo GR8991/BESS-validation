@@ -14,7 +14,8 @@ BLANK = dict(project_name='New project', years=20, days_per_year=365, power_mw=0
              eol_fraction=0.7, dod=1.0, dc_rte=1.0,
              container_source='library', container_model=None, container_custom_name='', container_custom_mwh=None,
              pcs_source='library', pcs_model=None, pcs_custom_name='', pcs_custom_mva=None,
-             soh_source='library', soh_c_rate=None, soh_vendor=None, soh_custom=None)
+             soh_source='library', soh_c_rate=None, soh_vendor=None, soh_custom=None,
+             design_basis=None, design_year=None)
 
 
 def init():

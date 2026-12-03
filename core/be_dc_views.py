@@ -52,21 +52,23 @@ def birdseye_visual(r, y_sel, y_cmp=None):
     xs = be['Year'].astype(int).tolist(); O = be['Net_POI_after_safety'].tolist(); N_ = be['Net_POI_per_cycle'].tolist()
     Lg = be['After_HVLine'].tolist(); Dv = be['E_batt_term_MWh'].tolist(); M = be['AUX_per_cycle_MWh'].tolist(); soh = be['SoH'].tolist()
     eolT = float(be['EoL_threshold'].iloc[0]); margins = [o - req for o in O]
-    imin = min(range(len(O)), key=lambda i: margins[i]); ok = margins[imin] >= -1e-9
+    imin = min(range(len(O)), key=lambda i: margins[i]); dc = r.design_check(); ok = dc['ok']
     marks = tuple(v for v in (y_sel, y_cmp) if v is not None) if y_cmp is not None else ()
     sign = lambda v: f"<span style='color:{C.GREEN if v >= 0 else C.ELEC}'>{v:+.2f} MWh vs {req:g} MWh</span>"
     k = kpis([('BoL nameplate', f'{bol:,.2f} MWh', f"{d['n_containers']} × {E(str(r.res.container_name))} {r.res.container_mwh:.3f} MWh · over-capacity {d['oversize_ratio']:.2f}×"),
               (f'Year {xs[0]} net POI (after safety)', f'{O[0]:,.2f} MWh', sign(O[0] - req)),
               (f'Year {xs[-1]} net POI (after safety)', f'{O[-1]:,.2f} MWh', sign(O[-1] - req)),
               ('Design check', f"<span style='color:{C.GREEN if ok else C.ELEC}'>{'PASS ✓' if ok else 'FAIL ✗'}</span>",
-               f"{'≥' if ok else 'below'} {req:g} MWh {'in all ' + str(len(xs)) + ' years' if ok else 'in at least one year'} · tightest year {xs[imin]} ({margins[imin]:+.2f})")])
+               f"{dc['label']} · " + (f"meets {req:g} MWh in {dc['years_meeting']} of {len(xs)} years" + (f"; below from Year {dc['first_below']} (expected for BOL design)" if dc['basis'] == 'bol' and dc['first_below'] is not None else '')
+                                       if dc['first_below'] is not None else f"≥ {req:g} MWh in all {len(xs)} years · tightest year {xs[imin]} ({margins[imin]:+.2f})"))])
     cards = []
     # 1 requirement check
     svg = C.lines_ref(xs, [('Net POI after safety', O, C.NET), ('Net POI per cycle (before safety)', N_, C.GREYC)], 'MWh per cycle',
                       lambda v, dd=2: f'{v:,.{dd}f}', refs=[(f'Requirement {req:g}', req, C.ELEC), (f'EoL {eolT:.2f}', eolT, '#9aa0aa')], mark=marks)
     cards.append(('BirdsEye_1_requirement', card('1 · Does the design meet the POI requirement every year?', f'Net energy at the POI per cycle, Years {xs[0]}–{xs[-1]}', svg,
                   legend([('Net POI after safety', C.NET, 1), ('Net POI per cycle', C.GREYC, 1), ('Requirement', C.ELEC, 1), ('EoL threshold (BoL POI × EoL)', '#9aa0aa', 1)]),
-                  (f"Net POI after safety stays above {req:g} MWh in every year; the tightest year is Year {xs[imin]} with {margins[imin]:+.2f} MWh." if ok else
+                  (f"Net POI after safety stays above {req:g} MWh in every year; the tightest year is Year {xs[imin]} with {margins[imin]:+.2f} MWh." if margins[imin] >= -1e-9 else
+                   f"BOL design: Year 0 meets {req:g} MWh ({margins[0]:+.2f}); the plant is below the requirement from Year {dc['first_below']} and ends at {margins[-1]:+.2f} MWh." if dc['basis'] == 'bol' else
                    f"Net POI after safety falls below {req:g} MWh — the worst year is Year {xs[imin]} ({margins[imin]:+.2f} MWh). Use Design Sizing to resize.")),
                   pd.DataFrame({'Year': xs, 'Net POI after safety (MWh)': O, 'Net POI per cycle (MWh)': N_, 'Requirement (MWh)': req, 'EoL threshold (MWh)': eolT}), svg, H_CARD))
     # 2 cascade (one or two years)

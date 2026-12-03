@@ -118,11 +118,25 @@ class Result:
         r = self.birdseye[self.birdseye['Year'] == y]
         return float(r['Net_POI_after_safety'].iloc[0]) if len(r) and pd.notna(r['Net_POI_after_safety'].iloc[0]) else None
 
+    def design_check(self):
+        """PASS rule follows the design basis saved by Design Sizing:
+        BOL design → Year 0 only;  Overbuild → Years 0…N (N = design year);  not set → every project year."""
+        req = self.inp['energy_mwh']
+        basis = self.inp.get('design_basis') or 'all'
+        life = int(self.inp['years'])
+        n = 0 if basis == 'bol' else int(self.inp.get('design_year') or life) if basis == 'overbuild' else life
+        be = self.birdseye
+        vals = {int(y): v for y, v in zip(be['Year'], be['Net_POI_after_safety'])}
+        checked = [vals.get(y) for y in range(0, n + 1)]
+        ok = all(v is not None and v == v and v >= req - 1e-9 for v in checked)
+        below = [y for y in range(0, life + 1) if vals.get(y) is None or vals.get(y) != vals.get(y) or vals[y] < req - 1e-9]
+        label = {'bol': 'BOL design — Year 0', 'overbuild': f'Overbuild — Years 0–{n}', 'all': f'All years 0–{life}'}[basis]
+        return {'basis': basis, 'design_year': n, 'ok': ok, 'label': label, 'first_below': below[0] if below else None,
+                'years_meeting': life + 1 - len(below)}
+
     @property
     def meets(self):
-        req = self.inp['energy_mwh']
-        v = self.birdseye['Net_POI_after_safety']
-        return bool(v.notna().all() and (v >= req - 1e-9).all())
+        return self.design_check()['ok']
 
 
 def compute(inp, res=None):
