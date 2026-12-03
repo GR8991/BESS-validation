@@ -6,7 +6,8 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
-from core import rte_excel, state, ui
+from core import excel_tables, rte_excel, state, ui
+from core.frames import render_blocks
 from core import rte_views as V
 
 ui.header('RTE', 'Round-trip efficiency — discharge (battery → grid) vs charge (grid → battery).')
@@ -194,4 +195,4 @@ with tab_x:
     d.download_button('⤓ RTE as Excel (live formulas)', rte_excel.build(r), file_name=f'{r.inp["project_name"]}_RTE.xlsx', type='primary',
                       use_container_width=True, help='Same layout and formulas as the validation workbook RTE sheet; edit the yellow cells on the Input sheet and Excel recalculates.')
     st.caption(f'Rows follow the project life: {life} years → Years 0–{life}. Column letters and Excel row ranges are shown for traceability.')
-    show(V.excel_html(r, ey, pw), height=1900 + 48 * (life + 1), scrolling=True)
+    render_blocks(excel_tables.rte_blocks(r, ey, pw), 'rte_x')

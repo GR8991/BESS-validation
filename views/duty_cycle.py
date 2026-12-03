@@ -1,9 +1,9 @@
 """Duty Cycle — annual throughput.  Views: Visual insights | Excel (replica of the DutyCycle sheet)."""
 import streamlit as st
 
-from core import be_dc_excel, state, ui
+from core import be_dc_excel, excel_tables, state, ui
 from core import be_dc_views as B
-from core.frames import grid, show
+from core.frames import grid, render_blocks, show
 
 ui.header('Duty Cycle', 'Annual throughput view — same calculations as the DutyCycle sheet.')
 r = state.result()
@@ -32,4 +32,4 @@ with tab_x:
     b.download_button('⤓ CSV', r.duty.to_csv(index=False), file_name='DutyCycle.csv', use_container_width=True)
     c.download_button('⤓ DutyCycle as Excel (live formulas)', be_dc_excel.duty_workbook(r), file_name=f'{r.inp["project_name"]}_DutyCycle.xlsx',
                       type='primary', use_container_width=True, help='Same formulas as the validation workbook; edit the yellow Input cells and Excel recalculates.')
-    show(B.duty_excel_html(r), height=min(1100, 170 + 24 * (len(r.duty) + 1)), scrolling=True)
+    render_blocks(excel_tables.duty_blocks(r), 'dc_x')

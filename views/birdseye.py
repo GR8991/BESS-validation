@@ -2,9 +2,9 @@
 import pandas as pd
 import streamlit as st
 
-from core import be_dc_excel, state, ui
+from core import be_dc_excel, excel_tables, state, ui
 from core import be_dc_views as B
-from core.frames import grid, show
+from core.frames import grid, render_blocks, show
 
 ui.header('BirdsEye', 'Per-cycle energy cascade from the battery terminals to the POI, year by year.')
 r = state.result()
@@ -44,4 +44,4 @@ with tab_x:
     b.download_button('⤓ CSV', pd.concat([r.birdseye, r.site.add_prefix('Site_')], axis=1).to_csv(index=False), file_name='BirdsEye.csv', use_container_width=True)
     c.download_button('⤓ BirdsEye as Excel (live formulas)', be_dc_excel.birdseye_workbook(r), file_name=f'{r.inp["project_name"]}_BirdsEye.xlsx',
                       type='primary', use_container_width=True, help='Same formulas as the validation workbook; edit the yellow Input cells and Excel recalculates.')
-    show(B.birdseye_excel_html(r), height=min(1400, 190 + 2 * 24 * (life + 2)), scrolling=True)
+    render_blocks(excel_tables.birdseye_blocks(r), 'be_x')
