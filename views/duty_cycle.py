@@ -1,31 +1,35 @@
-"""Duty Cycle — annual throughput (Excel 'DutyCycle')."""
+"""Duty Cycle — annual throughput.  Views: Visual insights | Excel (replica of the DutyCycle sheet)."""
 import streamlit as st
 
-from core import state, ui
+from core import be_dc_excel, state, ui
+from core import be_dc_views as B
+from core.frames import grid, show
 
-ui.header('Duty Cycle', 'Annual throughput view, replicated cell-for-cell from the DutyCycle sheet.')
+ui.header('Duty Cycle', 'Annual throughput view — same calculations as the DutyCycle sheet.')
 r = state.result()
 if r is None:
     st.stop()
-du, inp = r.duty, r.inp
-st.warning(f'**Workbook check:** Annual cycles = days per year ({inp["days_per_year"]}) in DutyCycle!D, while the BoL capacity '
-           f'and EoL threshold use {inp["cycles_per_day"]:g} cycles/day; annual aux uses one container. '
-           'Replicated exactly as in the workbook — confirm before using these annual figures.')
-k = st.columns(4)
-first = du.iloc[0] if len(du) else {}
-ui.kpi(k[0], 'Annual cycles (workbook)', f'{inp["days_per_year"]}', f'{inp["cycles_per_day"]:g} × {inp["days_per_year"]} = '
-       f'{inp["cycles_per_day"] * inp["days_per_year"]:.2f} if corrected')
-ui.kpi(k[1], 'Year-1 DC throughput', f'{ui.f2(first.get("Annual_throughput_DC"), 0)} MWh')
-ui.kpi(k[2], 'Year-1 net POI after safety', f'{ui.f2(first.get("Net_POI_after_safety"), 0)} MWh')
-tot = du['Net_POI_after_safety'].sum() if 'Net_POI_after_safety' in du else 0
-ui.kpi(k[3], f'Lifetime net POI ({len(du)} yr)', f'{tot / 1000:,.1f} GWh')
-st.write('')
-with st.container(border=True):
-    st.markdown('**Annual energy (MWh)**')
-    ui.line_chart(du, 'Year', ['Annual_throughput_DC', 'Gross_POI_Annual', 'Net_POI_after_safety'],
-                  names=['DC throughput', 'Gross POI', 'Net POI after safety'], colors=[ui.INK, ui.SALMON, ui.RED], y_title='MWh / year')
-with st.container(border=True):
-    a, b = st.columns([4, 1])
-    a.markdown('**Duty-cycle table** (DutyCycle A:S — Year 1 uses the Year-0 SOH, as in the workbook)')
-    b.download_button('⤓ CSV', du.to_csv(index=False), file_name='DutyCycle.csv', use_container_width=True)
-    ui.table(du, pct_cols=('SoH',), dec=2)
+du = r.duty.dropna(subset=['Net_POI_after_safety'])
+if du.empty:
+    st.error('No valid years — check the SOH curve and efficiencies on the Input tab.')
+    st.stop()
+years = du['Year'].astype(int).tolist()
+
+tab_vi, tab_x = st.tabs(['Visual insights', 'Excel'])
+
+with tab_vi:
+    a, c = st.columns([1, 4])
+    y_sel = a.selectbox('Cascade year', years, index=0, key='dc_year')
+    c.caption('Hover any chart for values · each chart has a table view with CSV / SVG downloads.')
+    kpi, cards = B.duty_visual(r, y_sel)
+    show(kpi, height=110)
+    st.warning(B.duty_warning(r).replace('<b>', '**').replace('</b>', '**'))
+    grid(cards)
+
+with tab_x:
+    a, b, c = st.columns([3, 1, 1.6])
+    a.caption(f'Same columns, headers and formulas as the DutyCycle sheet · column letters shown · rows follow the project life ({len(r.duty)} rows).')
+    b.download_button('⤓ CSV', r.duty.to_csv(index=False), file_name='DutyCycle.csv', use_container_width=True)
+    c.download_button('⤓ DutyCycle as Excel (live formulas)', be_dc_excel.duty_workbook(r), file_name=f'{r.inp["project_name"]}_DutyCycle.xlsx',
+                      type='primary', use_container_width=True, help='Same formulas as the validation workbook; edit the yellow Input cells and Excel recalculates.')
+    show(B.duty_excel_html(r), height=min(1100, 170 + 24 * (len(r.duty) + 1)), scrolling=True)
